@@ -1,0 +1,29 @@
+
+
+
+## ⚙️ Technologies Used
+
+- Python  
+- Flask  
+- TensorFlow / Keras  
+- NumPy, Pandas  
+- HTML, CSS, JavaScript  
+- Git & GitHub  
+
+---
+
+## 🔌 API Endpoints
+
+| Endpoint | Method | Description |
+|--------|--------|------------|
+| `/` | POST | Heart Disease Prediction |
+| `/predict_ecg/` | POST | ECG Classification (CSV upload) |
+| `/predict_pneumonia/` | POST | Pneumonia Detection (Image upload) |
+
+---
+
+## ▶️ How to Run the Project
+
+### 1. Install Dependencies
+```bash
+pip install flask flask-cors tensorflow numpy pandas pillow

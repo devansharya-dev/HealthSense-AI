@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Health Diagnosis System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Health Diagnosis System</h1>
+    <p class="subtitle">Heart Disease · ECG · Pneumonia</p>
+
+    <!-- MODEL SELECT -->
+    <select id="modelSelect" onchange="switchModel()">
+        <option value="heart">Heart Disease</option>
+        <option value="ecg">ECG Analysis</option>
+        <option value="pneumonia">Pneumonia Detection</option>
+    </select>
+
+    <!-- HEART -->
+    <div id="heart" class="card">
+        <h2>Heart Disease Prediction</h2>
+
+        <div class="grid">
+            <input id="age" placeholder="Age">
+            <input id="sex" placeholder="Sex (0=female,1=male)">
+            <input id="cp" placeholder="Chest Pain (0–3)">
+            <input id="trestbps" placeholder="Blood Pressure">
+            <input id="chol" placeholder="Cholesterol">
+            <input id="fbs" placeholder="Fasting Sugar (0/1)">
+            <input id="restecg" placeholder="Rest ECG (0–2)">
+            <input id="thalach" placeholder="Max Heart Rate">
+            <input id="exang" placeholder="Exercise Angina (0/1)">
+            <input id="oldpeak" placeholder="Oldpeak">
+            <input id="slope" placeholder="Slope (0–2)">
+            <input id="ca" placeholder="CA (0–4)">
+            <input id="thal" placeholder="Thal (1–3)">
+        </div>
+
+        <button onclick="predictHeart()">Predict</button>
+    </div>
+
+    <!-- ECG -->
+    <div id="ecg" class="card hidden">
+        <h2>ECG Analysis (CSV)</h2>
+        <input type="file" id="ecgFile" accept=".csv">
+        <button onclick="predictECG()">Analyze ECG</button>
+    </div>
+
+    <!-- PNEUMONIA -->
+    <div id="pneumonia" class="card hidden">
+        <h2>Pneumonia Detection (X-ray)</h2>
+        <input type="file" id="pneumoniaFile" accept=".png,.jpg,.jpeg">
+        <button onclick="predictPneumonia()">Detect Pneumonia</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultBox" class="result hidden">
+        <h3 id="resultTitle"></h3>
+        <p id="resultText"></p>
+        <div class="bar">
+            <div id="barFill"></div>
+        </div>
+        <p id="confidenceText"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
